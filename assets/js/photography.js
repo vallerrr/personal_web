@@ -567,8 +567,6 @@
     const mail = $('#contactMail'), form = $('#contactForm'), note = $('#contactNote');
     mail.textContent = C.email;
     mail.href = `mailto:${C.email}`;
-    const it = C.photo && photo(C.photo);
-    if (it) $('#contactPhoto').innerHTML = img(it, '(max-width: 820px) 90vw, 40vw', '');
     form.addEventListener('submit', e => {
       e.preventDefault();
       const f = new FormData(form);

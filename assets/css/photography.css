@@ -918,18 +918,8 @@ body.series-open .topbar { background: rgba(251, 252, 254, .96); }
 body[data-view="contact"] .views a[aria-current="page"] { border-bottom-color: var(--sky); }
 .contact {
   min-height: 100%; padding: 110px clamp(24px, 7vw, 120px) 60px;
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 100px); align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 6vw, 100px); align-items: center; justify-items: center;
   max-width: 1360px; margin: 0 auto;
-}
-.contact-photo { margin: 0; position: relative; }
-.contact-photo img {
-  width: 100%; height: auto; max-height: 74vh; object-fit: cover;
-  box-shadow: 0 30px 50px -30px rgba(30, 50, 75, .5);
-}
-.contact-photo::after {                     /* a strip of tape, as in the book */
-  content: ""; position: absolute; top: -12px; left: 50%; width: 120px; height: 26px; transform: translateX(-50%) rotate(-3deg);
-  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .25) 0 4px, transparent 4px 9px), var(--sun);
-  opacity: .7; mix-blend-mode: multiply;
 }
 .contact-body { color: var(--ink); max-width: 560px; }
 .contact-body .kicker { margin: 0 0 16px; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--sky-deep); }
@@ -966,7 +956,6 @@ body[data-view="contact"] .views a[aria-current="page"] { border-bottom-color: v
 .contact-direct .copy:hover { color: var(--ink); }
 @media (max-width: 820px) {
   .contact { grid-template-columns: 1fr; padding-top: 96px; align-items: start; }
-  .contact-photo img { max-height: 40vh; }
   .contact-form { grid-template-columns: 1fr; }
 }
 
@@ -1250,3 +1239,172 @@ body.g-inside .g-rooms, body.g-inside .g-turns { opacity: 0; pointer-events: non
 @media (max-width: 820px) {
   .book .tabs { left: 0; right: 0; top: -26px; flex-direction: row; justify-content: center; gap: 14px; }
 }
+
+/* no cover around the book: just the pages, resting on the desk with a soft shadow */
+.book .cover-board { display: none; }
+.book .pages { box-shadow: 0 2px 3px rgba(20, 40, 70, .12), 0 30px 60px -28px rgba(30, 55, 90, .45); }
+
+/* the viewfinder's Next button: a flat yellow centre, no shine */
+.vf-controls .shutter span, .vf-controls .shutter:hover span {
+  background: var(--sun); box-shadow: none;
+}
+.vf-controls .shutter:hover span { background: #ffbf3d; }
+
+/* someone already standing in the quiet room, seen from outside; she steps aside when you go in */
+.r-figure {
+  position: absolute; right: 13%; bottom: 3%; height: 64%; width: auto;
+  pointer-events: none; user-select: none;
+  transition: opacity .9s ease, transform 1.4s cubic-bezier(.6, 0, .2, 1);
+}
+.wall-quiet.inside .r-figure { opacity: 0; transform: translateX(12%); }
+
+/* the viewfinder's Next button, smaller */
+.vf-controls .shutter { width: 44px; height: 44px; box-shadow: inset 0 0 0 3px #0d0d0d; }
+.vf-controls .shutter span { width: 30px; height: 30px; }
+
+/* the viewfinder's Next button, smaller */
+.vf-controls .shutter { width: 44px; height: 44px; box-shadow: inset 0 0 0 3px #0d0d0d; }
+.vf-controls .shutter span { width: 30px; height: 30px; }
+
+/* ── the quiet room, drawn after the mock-up: a warm near-black space; a wide, shallow white room
+   cut into it. A thin ceiling and two reveals frame the opening, two side walls step in, and the
+   back wall carries the highlight. A drawn figure stands inside on the right. ── */
+.wall-quiet {
+  --rw: min(66vw, calc(66vh * 1.575));      /* room width */
+  --rh: calc(var(--rw) / 1.575);
+  --rx: 52.6vw;                             /* room centre, across */
+  --ry: 13vh;                               /* room top */
+  background: #1d1c19;
+}
+.room {
+  left: calc(var(--rx) - var(--rw) / 2); top: var(--ry); width: var(--rw); height: var(--rh); aspect-ratio: auto;
+  transform: none; transform-origin: 50% 39.75%; box-shadow: none;
+}
+.room::before, .room::after { content: ""; position: absolute; inset: 0; }
+.room::before { clip-path: polygon(0 0, 4.3% 5%, 4.3% 100%, 0 100%); background: linear-gradient(#dedbd5, #d6d3cc); }
+.room::after  { clip-path: polygon(100% 0, 95.8% 5%, 95.8% 100%, 100% 100%); background: linear-gradient(#dcd9d2, #d2cfc8); }
+.r-ceil  { clip-path: polygon(0 0, 100% 0, 95.8% 5%, 4.3% 5%); background: #ebe8e2; }
+.r-left  { clip-path: polygon(4.3% 5%, 11.9% 5%, 11.9% 74.5%, 4.3% 100%);
+  background: linear-gradient(to right, #c9c6c0, #d3d0ca); }
+.r-right { clip-path: polygon(88% 5%, 95.8% 5%, 95.8% 100%, 88% 74.5%);
+  background: linear-gradient(to left, #c6c3bd, #d0cdc7); }
+.r-floor { clip-path: polygon(11.9% 74.5%, 88% 74.5%, 95.8% 100%, 4.3% 100%);
+  background: linear-gradient(#d5d4d0, #b2b0ab); overflow: hidden; }
+.r-floor i {
+  left: -30%; right: -30%; top: 74.5%; height: 90%;
+  transform-origin: 50% 0; transform: perspective(260px) rotateX(62deg);
+  background:
+    repeating-linear-gradient(to right, rgba(110, 105, 98, .38) 0 1px, transparent 1px 20px),
+    repeating-linear-gradient(to bottom, rgba(110, 105, 98, .38) 0 1px, transparent 1px 20px);
+}
+.r-back {
+  inset: 5% 12% 25.5% 11.9% !important;
+  background: linear-gradient(#e3e2df, #d6d5d1);
+}
+.q-photo { height: 58%; }
+.q-photo img { filter: drop-shadow(0 6px 10px rgba(40, 36, 30, .25)); }
+.q-cap { bottom: 5%; color: #8a857c; }
+.r-figure { right: 8.5%; bottom: -1%; height: 66%; }
+
+/* the words: white serif over the lower left, overlapping the room, and a thin outlined button */
+.quiet-text { left: clamp(24px, 3.6vw, 60px); bottom: auto; top: calc(var(--ry) + var(--rh) * .82); }
+.quiet-text .kicker { color: #8d8a84; opacity: 1; }
+.quiet-text h2 { color: #f4f2ee; font-size: clamp(34px, 3.3vw, 52px); }
+.quiet-text h2 em { color: #b9b5ad; }
+.quiet-text .step {
+  margin-top: 28px; padding: 13px 28px; border: 1px solid rgba(255, 255, 255, .35); color: #eceae5;
+}
+.quiet-text .step:hover { border-color: #fff; color: #fff; }
+
+/* step inside: the back wall comes up to fill the screen */
+.wall-quiet.inside .room {
+  transform: translate(calc(50vw - var(--rx)), calc(50vh - var(--ry) - var(--rh) * .3975)) scale(1.9);
+}
+
+@media (max-width: 820px) {
+  .wall-quiet { --rw: 94vw; --rx: 50vw; --ry: 16vh; }
+  .room { transform: none; }
+  .quiet-text { top: calc(var(--ry) + var(--rh) + 40px); }
+  .wall-quiet.inside .room {
+    transform: translate(0, calc(50vh - var(--ry) - var(--rh) * .3975)) scale(1.3);
+  }
+}
+
+/* ── the quiet room: a photograph of an empty white gallery (assets/images/photography/brand/room.jpg)
+   filling the screen, with the drawn figure standing on its floor. The words hang on the left wall
+   like a wall label. Stepping inside walks up to the back wall, where the highlights appear. ── */
+.wall-quiet {
+  --W: max(100vw, 177.78vh);                 /* the picture covers the screen */
+  --H: calc(var(--W) * .5625);
+  background: linear-gradient(#6f6f6b 50%, #9c9c99 50%);
+}
+.room {
+  left: 50%; top: 50%; width: var(--W); height: var(--H); aspect-ratio: auto;
+  transform: translate(-50%, -50%); transform-origin: 50% 41.7%; box-shadow: none;
+}
+.room::before, .room::after { display: none; }
+.q-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; }
+/* the back wall in the picture: 575–1425 across, 216–722 down, of 2000 × 1125 */
+.r-back {
+  inset: 19.2% 28.75% 35.8% 28.75% !important; background: none !important;
+}
+.q-photo { height: 62%; }
+.q-photo img { filter: drop-shadow(0 8px 12px rgba(40, 40, 40, .25)); }
+.wall-quiet:not(.inside) .q-photo { opacity: 0; pointer-events: none; }
+.q-photo { transition: opacity 1s ease .4s; }
+.q-cap { bottom: 6%; color: #85827c; }
+.r-figure { left: 60%; right: auto; bottom: 16.5%; height: 37%; }
+
+.quiet-text {
+  left: calc(50vw - var(--W) / 2 + var(--W) * .096); top: calc(50vh - var(--H) / 2 + var(--H) * .42);
+  bottom: auto; width: calc(var(--W) * .09); color: #2f2f2d;
+}
+.quiet-text .kicker { color: #8a8780; font-size: 9.5px; letter-spacing: .24em; margin-bottom: 10px; }
+.quiet-text h2 { color: #2f2f2d; font-size: clamp(18px, calc(var(--W) * .0145), 30px); line-height: 1.15; }
+.quiet-text h2 em { color: #6d6a64; }
+.quiet-text .step {
+  margin-top: 18px; padding: 9px 16px; font-size: 9.5px; letter-spacing: .2em;
+  border: 1px solid rgba(47, 47, 45, .45); color: #2f2f2d;
+}
+.quiet-text .step:hover { border-color: #2f2f2d; }
+
+/* step inside: up to the back wall */
+.wall-quiet.inside .room { transform: translate(-50%, -41.7%) scale(1.75); }
+
+/* the bar at the bottom sits over the grey floor here */
+body.g-dark .g-rooms button { color: #4a4a47; }
+body.g-dark .g-rooms button:hover, body.g-dark .g-rooms button[aria-current="true"] { color: #1f1f1d; }
+body.g-dark .g-rooms button + button::before { color: #77746e; }
+
+@media (max-width: 820px) {
+  .wall-quiet { --W: 240vw; }
+  .room { top: 42%; transform: translate(-50%, -50%); }
+  .wall-quiet.inside .room { transform: translate(-50%, -41.7%) scale(1.15); }
+  .quiet-text { left: 24px; top: auto; bottom: 90px; width: auto; }
+  .quiet-text h2 { font-size: 28px; }
+}
+
+/* grid: justified rows. Every photo in a row has the same height; widths follow each photo's shape. */
+.series-field.grid {
+  --rowh: 30vw;
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 3vw 1.6vw;
+}
+.series-field.grid figure {
+  flex: var(--r) 1 calc(var(--r) * var(--rowh));
+  max-width: calc(var(--r) * var(--rowh) * 1.35);     /* a short last row doesn't blow up */
+}
+.series-field.grid .row-break { flex-basis: 100%; height: 0; }
+.series-field.grid .row-break:first-child { display: none; }
+@media (max-width: 820px) { .series-field.grid { --rowh: 46vw; gap: 6vw 3vw; } }
+
+/* the book's title page, handwritten: a bold "Oxford", everything set flush left */
+.pg-title { align-items: flex-start; text-align: left; padding-left: 14cqw; padding-right: 12cqw; }
+.pg-title h1, .pg-title .sub, .pg-title .toc button { font-family: 'Caveat', 'Bradley Hand', cursive; }
+.pg-title h1 { font-weight: 700; font-size: clamp(56px, 22cqw, 120px); line-height: .85; }
+.pg-title .sub { font-style: normal; font-weight: 500; font-size: clamp(20px, 5.4cqw, 26px); margin: 10px 0 34px; }
+.pg-title .toc { width: min(300px, 74cqw); }
+.pg-title .toc button { font-size: clamp(20px, 5.6cqw, 26px); font-weight: 500; }
+.pg-title .toc button span { font-family: 'Caveat', cursive; font-size: 20px; }
+
+/* no folded corner on the pages */
+.page-right::after, .page-left::after { display: none; }

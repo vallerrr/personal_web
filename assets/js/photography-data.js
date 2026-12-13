@@ -27,10 +27,9 @@ window.PHOTOGRAPHY = {
     },
   },
 
-  /* ── The contact page: messages are addressed here; the photograph beside the form ── */
+  /* ── The contact page: messages are addressed here ── */
   contact: {
     email: 'valler4044@gmail.com',
-    photo: 'highlights/IMG_5945.jpg',
   },
 
   /* ── Your favourites: wall 01 of the gallery ── */

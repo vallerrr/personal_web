@@ -72,16 +72,16 @@
   const quietHtml = () => `
     <section class="wall wall-quiet flat" aria-label="Highlights">
       <div class="room" id="quietRoom">
-        <div class="r-ceil"></div><div class="r-left"></div><div class="r-right"></div>
-        <div class="r-floor"><i></i></div>
+        <img class="q-scene" src="assets/images/photography/brand/room.jpg" alt="" aria-hidden="true" draggable="false">
         <div class="r-back">
           <figure class="q-photo" id="qPhoto" data-quiet="1">
             ${HIGHLIGHTS.map((h, j) => `<img src="${h.it.thumb}" srcset="${h.it.thumb} 700w, ${h.it.src} 2400w"
-              sizes="40vw" width="${h.it.w}" height="${h.it.h}" alt="${esc(h.title || 'Highlight')}"
+              sizes="70vw" width="${h.it.w}" height="${h.it.h}" alt="${esc(h.title || 'Highlight')}"
               class="${j ? '' : 'on'}" loading="lazy" decoding="async" draggable="false">`).join('')}
           </figure>
           <p class="q-cap" id="qCap"></p>
         </div>
+        <img class="r-figure" src="assets/images/photography/brand/figure.png" alt="" aria-hidden="true" draggable="false">
       </div>
       <div class="quiet-text">
         <p class="kicker">Highlights</p>
@@ -95,7 +95,7 @@
 
   const wallHtml = (w, i) => {
     const it = w.it, n = seriesOf(w).length;
-    const cta = w.opens === 'book' ? 'Open the Oxford book →' : `${n} photographs — see all →`;
+    const cta = w.opens === 'book' ? 'Open the Oxford book →' : 'See all →';
     return `
     <section class="wall wall-theme arc" aria-label="${esc(w.title)}">
       <div class="wall-inner">
@@ -302,7 +302,12 @@
       const fam = families(list);
       open.shown = fam.flat();
       let k = 0;
-      for (const g of fam) g.forEach((x, j) => { html += figure(w, x, k++, '', j === 0 ? 'row-start' : ''); });
+      // rows of equal height: each photo's width follows its shape, so wide and tall ones stand
+      // the same height; each colour family starts a new row
+      for (const g of fam) {
+        html += '<i class="row-break"></i>';
+        g.forEach(x => { html += figure(w, x, k++, `--r:${(x.it.w / x.it.h).toFixed(3)}`); });
+      }
     } else {
       open.shown = list;
       let k = 0, r = 0;
