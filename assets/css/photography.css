@@ -1235,3 +1235,18 @@ body.g-inside .g-rooms, body.g-inside .g-turns { opacity: 0; pointer-events: non
 }
 .print.side-1 .washi:not(.corner) { left: 22% !important; }
 .print.side-2 .washi:not(.corner) { left: 72% !important; }
+
+/* chapters: just a column of coloured dots beside the book; the open chapter's dot is larger and
+   named, the others show their name on hover */
+.book .tabs { gap: 16px; left: calc(100% + 22px); top: 10%; width: auto; }
+.book .tab, .book .tab:hover, .book .tab[aria-selected="true"] {
+  width: 18px; height: 18px; padding: 0; border-radius: 50%; justify-content: center;
+  background: none; box-shadow: none; transform: none;
+}
+.book .tab .dot { width: 11px; height: 11px; box-shadow: none; opacity: .8; transition: transform .3s, opacity .3s; }
+.book .tab:hover .dot { opacity: 1; transform: scale(1.2); }
+.book .tab[aria-selected="true"] .dot { opacity: 1; transform: scale(1.45); box-shadow: 0 0 0 4px rgba(255, 255, 255, .7); }
+.book .tab .lbl { left: calc(100% + 10px); }
+@media (max-width: 820px) {
+  .book .tabs { left: 0; right: 0; top: -26px; flex-direction: row; justify-content: center; gap: 14px; }
+}
