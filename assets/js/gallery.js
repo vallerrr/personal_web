@@ -75,14 +75,13 @@
         <img class="q-scene" src="assets/images/photography/brand/room.jpg" alt="" aria-hidden="true" draggable="false">
         <div class="r-back">
           <figure class="q-photo" id="qPhoto" data-quiet="1">
-            ${HIGHLIGHTS.map((h, j) => `<img src="${h.it.thumb}" srcset="${h.it.thumb} 700w, ${h.it.src} 2400w"
-              sizes="70vw" width="${h.it.w}" height="${h.it.h}" alt="${esc(h.title || 'Highlight')}"
+            ${HIGHLIGHTS.map((h, j) => `<img src="${h.it.thumb}" data-big="${h.it.mid || h.it.src}" width="${h.it.w}" height="${h.it.h}" alt="${esc(h.title || 'Highlight')}"
               class="${j ? '' : 'on'}" loading="lazy" decoding="async" draggable="false">`).join('')}
           </figure>
-          <p class="q-cap" id="qCap"></p>
         </div>
         <img class="r-figure" src="assets/images/photography/brand/figure.png" alt="" aria-hidden="true" draggable="false">
       </div>
+      <img class="q-viewer" src="assets/images/photography/brand/viewer.png" alt="" aria-hidden="true" draggable="false">
       <div class="quiet-text">
         <p class="kicker">Highlights</p>
         <h2>A quiet room<em>for a few pictures</em></h2>
@@ -106,7 +105,7 @@
           <button class="see" data-open="${i}">${cta}</button>
         </div>
         <figure class="wall-photo ${it.orient}" data-open="${i}">
-          <img src="${it.thumb}" srcset="${it.thumb} 700w, ${it.src} 2400w" sizes="(max-width: 820px) 84vw, 52vw"
+          <img src="${it.thumb}" srcset="${it.thumb} 700w, ${it.mid || it.src} 1400w, ${it.src} 2400w" sizes="(max-width: 820px) 84vw, 52vw"
                width="${it.w}" height="${it.h}" alt="${esc(w.title)}" loading="lazy" decoding="async" draggable="false">
         </figure>
       </div>
@@ -165,7 +164,8 @@
     qi = (j + HIGHLIGHTS.length) % HIGHLIGHTS.length;
     quiet.querySelectorAll('.q-photo img').forEach((im, n) => im.classList.toggle('on', n === qi));
     const h = HIGHLIGHTS[qi];
-    $('qCap').textContent = [h.title, h.place].filter(Boolean).join(' · ');
+    $('qPhoto').style.aspectRatio = `${h.it.w} / ${h.it.h}`;   // the frame takes the photograph's own shape
+    $('qPhoto').style.setProperty('--ar', (h.it.w / h.it.h).toFixed(4));
   }
   function quietClock() {                         // the photograph changes on its own while you look
     clearInterval(qTimer);
@@ -173,6 +173,8 @@
   }
   function stepIn() {
     if (!quiet) return;
+    // the photographs are small copies until you step in; then each gets its 1400px copy
+    quiet.querySelectorAll('.q-photo img[data-big]').forEach(im => { im.src = im.dataset.big; im.removeAttribute('data-big'); });
     inside = true; quiet.classList.add('inside'); document.body.classList.add('g-inside'); quietClock();
   }
   function stepOut() {
@@ -290,7 +292,7 @@
   function figure(w, x, k, style, cls = '') {
     const { it, cap } = x;
     return `<figure class="${cls}" style="${style}" data-k="${k}">
-      <img src="${it.thumb}" srcset="${it.thumb} 700w, ${it.src} 2400w" sizes="(max-width: 820px) 45vw, 26vw"
+      <img src="${it.thumb}" srcset="${it.thumb} 700w, ${it.mid || it.src} 1400w, ${it.src} 2400w" sizes="(max-width: 820px) 45vw, 26vw"
            width="${it.w}" height="${it.h}" alt="${esc(w.title)}, photograph ${k + 1}" loading="lazy" decoding="async">
       <figcaption>${String(k + 1).padStart(2, '0')}${cap ? ` · ${esc(cap)}` : ''}</figcaption>
     </figure>`;

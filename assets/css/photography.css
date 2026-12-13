@@ -1408,3 +1408,106 @@ body.g-dark .g-rooms button + button::before { color: #77746e; }
 
 /* no folded corner on the pages */
 .page-right::after, .page-left::after { display: none; }
+
+/* inside the quiet room (after the mock-up): the wall fills the screen, the photograph hangs in the
+   middle, and a drawn visitor stands at the lower left looking at it */
+.q-viewer {
+  position: absolute; z-index: 3; left: 13vw; height: 46vh; width: auto;
+  bottom: calc(50vh - var(--H) * .225 * 1.75 - 1vh);
+  opacity: 0; transform: translateX(-3vw); pointer-events: none; user-select: none;
+  transition: opacity .9s ease, transform 1.4s cubic-bezier(.6, 0, .2, 1);
+}
+.wall-quiet.inside .q-viewer { opacity: 1; transform: none; transition-delay: .5s; }
+
+/* the photographs sit in the room's light: a soft shadow on the wall, the skylight over them */
+.q-photo img {
+  filter: saturate(.94) contrast(.97)
+          drop-shadow(0 1px 1px rgba(40, 38, 34, .22)) drop-shadow(0 16px 22px rgba(40, 38, 34, .2));
+}
+.r-back::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 45%, rgba(60, 56, 50, .07));
+  mix-blend-mode: soft-light;
+}
+.q-photo { height: 56%; }
+.q-cap { font-size: clamp(9px, .9vw, 13px); }
+
+@media (max-width: 820px) {
+  .q-viewer { left: 4vw; height: 24vh; bottom: calc(58vh - var(--H) * .225 * 1.15); }
+}
+/* the visitor stands on the bottom edge of the view, as in the mock-up */
+.q-viewer { bottom: -1vh; height: 54vh; left: 11vw; }
+@media (max-width: 820px) { .q-viewer { bottom: -1vh; height: 32vh; left: 3vw; } }
+
+/* inside the quiet room, larger: the photograph takes most of the wall's height, the visitor stands
+   close (a fixed size, her legs cut by the bottom edge); no caption or label on the wall */
+.q-photo { height: 72%; aspect-ratio: auto; }
+.q-photo img { object-fit: cover; }
+.q-viewer { height: 80vh; bottom: -10vh; left: 6vw; }
+@media (max-width: 820px) {
+  .q-viewer { height: 44vh; bottom: -5vh; left: 0; }
+}
+/* the visitor's size follows the photograph's: about three-quarters of its height (the ratio from
+   the mock-up), standing a little up from the bottom edge and in from the left */
+.q-viewer { height: calc(var(--H) * .45 * 1.75 * .72 * .74); bottom: 4vh; left: 11vw; }
+@media (max-width: 820px) { .q-viewer { height: calc(var(--H) * .45 * 1.15 * .72 * .74); bottom: 10vh; left: 4vw; } }
+/* the visitor's lower edge sits on the bottom edge of the view */
+.q-viewer { bottom: 0; }
+
+/* tall screens (a phone held upright): step in closer, so the photograph fills most of the width,
+   and see it over the visitor's shoulder, her head and shoulders large in the lower left corner */
+@media (max-aspect-ratio: 4/5) {
+  .wall-quiet { --zoom: 2.4; }
+  .wall-quiet.inside .room { transform: translate(-50%, -41.7%) scale(var(--zoom)); }
+  .q-photo {
+    height: auto;
+    width: min(calc(88vw / var(--zoom)), calc(var(--H) * .324 * var(--ar, .667)));
+  }
+  .q-viewer { height: 62vh; left: -14vw; bottom: -26vh; }
+}
+
+/* ── the photographs hang in gallery light ──
+   A spotlight from the ceiling: a warm pool on the wall around the photograph, the print itself a
+   little brighter at the top and dimmer at the bottom, its shadow thrown down and to the right.
+   The print is mounted on a block, so its white side edge shows on the left, seen in perspective. */
+.r-back::before {
+  content: ""; position: absolute; inset: -10% -6% -4%; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 34% 58% at 50% 30%, rgba(255, 249, 236, .75), rgba(255, 249, 236, 0) 70%),
+    radial-gradient(ellipse 70% 85% at 50% 35%, rgba(0, 0, 0, 0) 45%, rgba(70, 66, 60, .10));
+}
+.q-photo { z-index: 1; filter: drop-shadow(5px 12px 14px rgba(40, 36, 30, .24)) drop-shadow(1px 2px 2px rgba(40, 36, 30, .18)); }
+.q-photo img { filter: saturate(.95) contrast(.97); }
+.q-photo::after {                                  /* the light falling across the print */
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 248, 232, .32), rgba(255, 248, 232, 0) 70%),
+    linear-gradient(rgba(255, 255, 255, 0) 55%, rgba(30, 26, 20, .14));
+  mix-blend-mode: soft-light;
+}
+.q-photo::before {                                 /* the mount's white edge on the left */
+  content: ""; position: absolute; z-index: 2; pointer-events: none;
+  top: 0; bottom: 0; right: 100%; width: 3.2%; min-width: 4px;
+  background: linear-gradient(to right, #d9d6cf, #f3f1ec 60%, #fbfaf7);
+  clip-path: polygon(0 1.6%, 100% 0, 100% 100%, 0 98.6%);
+}
+/* the mount's edge: thinner on the left, and a little of it along the bottom too */
+.q-photo::before {
+  top: 0; right: 0; bottom: -2.5px; left: -3px; width: auto; min-width: 0;
+  background: linear-gradient(to right, #d8d5ce, #f2f0eb 2px, #ece9e3);
+  clip-path: polygon(0 4px, 3px 0, 3px calc(100% - 2.5px), 100% calc(100% - 2.5px), calc(100% - 4px) 100%, 0 100%);
+}
+/* the mount's bottom edge is thinner than the left and in shadow (darker); the print is lit like
+   the room: brighter at the top, falling off towards the bottom */
+.q-photo::before {
+  bottom: -1.5px;
+  background:
+    linear-gradient(to top, #b3afa7, #c4c0b8 1.5px, transparent 1.5px),
+    linear-gradient(to right, #cdc9c1, #e6e3dc 2px, #dedad3);
+  clip-path: polygon(0 4px, 3px 0, 3px calc(100% - 1.5px), 100% calc(100% - 1.5px), calc(100% - 3px) 100%, 0 100%);
+}
+.q-photo::after {
+  background:
+    linear-gradient(rgba(255, 250, 238, .5), rgba(255, 250, 238, .1) 35%, rgba(255, 250, 238, 0) 50%, rgba(25, 20, 14, .32));
+  mix-blend-mode: soft-light;
+}

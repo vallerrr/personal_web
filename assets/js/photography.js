@@ -27,7 +27,7 @@
   };
   const collection = col => (M[col] ? M[col].items : []).filter(it => !excluded.has(it.key));
   const img = (it, sizes, extra = '') =>
-    `<img src="${it.thumb}" srcset="${it.thumb} 700w, ${it.src} 2400w" sizes="${sizes}"
+    `<img src="${it.thumb}" srcset="${it.thumb} 700w, ${it.mid || it.src} 1400w, ${it.src} 2400w" sizes="${sizes}"
           width="${it.w}" height="${it.h}" alt="${extra}" loading="lazy" decoding="async">`;
   const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
