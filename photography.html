@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jiani Yan · Photography</title>
+  <link rel="shortcut icon" type="image/icon" href="assets/logo/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Caveat:wght@500;700&family=Inter:wght@300;400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/photography.css">
+</head>
+<body data-view="gallery">
+
+  <!-- ─────────── top bar ─────────── -->
+  <header class="topbar">
+    <a class="brand" href="index.html">Valler <span>Photography</span></a>
+    <nav class="views" aria-label="Ways to look">
+      <a href="#gallery"    data-go="gallery">Gallery</a>
+      <a href="#book"       data-go="book">Oxford Book</a>
+      <a href="#viewfinder" data-go="viewfinder">Random Viewfinder</a>
+      <a href="#contact"    data-go="contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ─────────── 1. GALLERY — white walls in a row; ← → slides between them (assets/js/gallery.js) ─────────── -->
+    <section class="view view-gallery" id="gallery" aria-label="Gallery">
+      <div class="walls" id="walls" aria-roledescription="carousel" aria-label="Walls">
+        <div class="walls-track" id="wallsTrack"></div>
+      </div>
+      <div class="g-turns">
+        <button class="g-turn g-turn-u" id="gPrev" aria-label="Up"><i></i></button>
+        <button class="g-turn g-turn-d" id="gNext" aria-label="Down"><i></i></button>
+      </div>
+
+      <p class="g-hint" id="gHint">Scroll or ↑ ↓ to move between walls · click a photograph to see the whole series</p>
+      <nav class="g-rooms" id="gRooms" aria-label="Walls"></nav>
+
+      <!-- a whole series, opened from its wall -->
+      <div class="series" id="series" aria-hidden="true">
+        <button class="series-back" id="seriesBack">← Back to the wall</button>
+        <header class="series-head">
+          <p class="series-no" id="seriesNo"></p>
+          <h2 id="seriesTitle"></h2>
+          <p class="series-note" id="seriesNote"></p>
+        </header>
+        <div class="series-field" id="seriesField"></div>
+        <nav class="series-themes" id="seriesThemes" aria-label="Themes"></nav>
+        <nav class="series-mode" aria-label="Layout">
+          <button data-mode="loose" aria-pressed="true">Loose</button>
+          <button data-mode="grid" aria-pressed="false">Grid</button>
+        </nav>
+      </div>
+
+    </section>
+
+    <!-- ─────────── 2. THE OXFORD BOOK ─────────── -->
+    <section class="view view-book" id="book" aria-label="Oxford book">
+      <div class="desk">
+        <div class="book" id="bookEl">
+          <div class="tabs" id="bookTabs" role="tablist" aria-label="Chapters"></div>
+          <div class="cover-board"></div>
+          <div class="pages">
+            <div class="page page-left"  id="pageLeft"></div>
+            <div class="page page-right" id="pageRight"></div>
+            <div class="gutter"></div>
+          </div>
+        </div>
+        <div class="book-ui">
+          <button id="bookPrev" aria-label="Previous page">←</button>
+          <span id="bookFolio"></span>
+          <button id="bookNext" aria-label="Next page">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── 3. VIEWFINDER ─────────── -->
+    <section class="view view-viewfinder" id="viewfinder" aria-label="Random viewfinder">
+      <div class="vf-body">
+        <div class="vf-eyepiece">
+          <div class="vf-frame" id="vfFrame">
+            <div class="vf-image" id="vfImage"><img id="vfImg" alt=""></div>
+            <div class="vf-grid" aria-hidden="true"></div>
+            <div class="vf-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="vf-af" id="vfAf" aria-hidden="true"></div>
+            <div class="vf-blink" id="vfBlink" aria-hidden="true"></div>
+            <div class="vf-map" id="vfMap" aria-hidden="true"><b id="vfMapBox"></b></div>
+            <div class="vf-mag" id="vfMag">×1</div>
+          </div>
+          <div class="vf-lcd" id="vfLcd"></div>
+        </div>
+
+        <div class="vf-controls">
+          <div class="vf-zoom" role="group" aria-label="Zoom">
+            <button id="vfZoomIn" aria-label="Zoom in"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button>
+            <span class="vf-zoom-rule" aria-hidden="true"></span>
+            <button id="vfZoomOut" aria-label="Zoom out"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button>
+          </div>
+          <div class="vf-release">
+            <button id="vfShutter" class="shutter" aria-label="Another random frame"><span></span></button>
+            <small>Next</small>
+          </div>
+          <button id="vfPrev" class="vf-back" aria-label="Previous frame"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg><small>Back</small></button>
+        </div>
+      </div>
+      <p class="vf-hint">Random viewfinder · click to magnify · scroll to zoom · drag to look around · ← → for another frame</p>
+    </section>
+
+    <!-- ─────────── 4. CONTACT — the form opens the visitor's mail app, addressed to you ─────────── -->
+    <section class="view view-contact" id="contact" aria-label="Contact">
+      <div class="contact">
+        <div class="contact-body">
+          <p class="kicker">Contact</p>
+          <h2>Say hello</h2>
+          <p class="lede">For portraits, graduation photographs, collaborations, or just to talk about a picture.</p>
+          <form class="contact-form" id="contactForm" novalidate>
+            <label><span>Your name</span><input name="name" autocomplete="name" required></label>
+            <label><span>Your email</span><input name="email" type="email" autocomplete="email" required></label>
+            <label><span>About</span>
+              <select name="about">
+                <option>A portrait session</option>
+                <option>Graduation photographs</option>
+                <option>A collaboration</option>
+                <option>Just saying hello</option>
+              </select>
+            </label>
+            <label class="wide"><span>Message</span><textarea name="message" rows="5" required></textarea></label>
+            <div class="contact-send">
+              <button type="submit" class="send">Send <span>→</span></button>
+              <p class="contact-note" id="contactNote">Opens your mail app with the message ready to send.</p>
+            </div>
+          </form>
+          <p class="contact-direct">Or write directly to <a id="contactMail" href="#"></a>
+            <button type="button" class="copy" id="contactCopy">Copy</button></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ─────────── shared: step closer ─────────── -->
+  <div class="closer" id="closer" aria-hidden="true" role="dialog" aria-label="Photograph">
+    <button class="closer-x" id="closerX" aria-label="Close">×</button>
+    <figure>
+      <img id="closerImg" alt="">
+      <figcaption id="closerCap"></figcaption>
+    </figure>
+    <button class="closer-vf" id="closerVf">Look through the viewfinder</button>
+  </div>
+
+  <script src="assets/images/photography/manifest.js"></script>
+  <script src="assets/js/photography-data.js"></script>
+  <script src="assets/js/photography.js"></script>
+  <script src="assets/js/gallery.js"></script>
+  <script data-goatcounter="https://jiani.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
