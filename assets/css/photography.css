@@ -1514,3 +1514,10 @@ body.g-dark .g-rooms button + button::before { color: #77746e; }
 }
 .art-toc button::after { display: none; }
 .art-toc button:hover, .art-toc button:focus-visible { background: rgba(91, 155, 213, .09); }
+
+/* the chapter opening pages: smaller type throughout */
+.pg-opener svg { width: 30px; height: 30px; margin-bottom: 18px; }
+.pg-opener .kicker { font-size: 8px; margin-bottom: 10px; }
+.pg-opener h2 { font-size: clamp(26px, 7.5cqw, 44px); }
+.pg-opener .line { font-size: 14px; margin-top: 12px; }
+.pg-opener .count { font-size: 8px; margin-top: 20px; }
