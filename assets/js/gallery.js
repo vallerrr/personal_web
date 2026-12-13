@@ -62,7 +62,6 @@
             ? `<img class="signature" src="${esc(INTRO.signature)}" alt="${esc(INTRO.title || '')}" draggable="false">`
             : esc(INTRO.title || '')}</h1>
           ${(INTRO.text || []).map(p => `<p class="text">${esc(p)}</p>`).join('')}
-          <button class="enter" data-go="${FIRST}">Enter the gallery <span>→</span></button>
         </div>
       </div>
       ${QUIET === 1 ? `<button class="scroll-cue" data-go="1">Scroll down for a few favourites <i></i></button>` : ''}
@@ -101,7 +100,6 @@
         <div class="wall-label">
           <p class="no">${esc(w.no || String(i + 1).padStart(2, '0'))}</p>
           <h2>${esc(w.title)}</h2>
-          ${w.note ? `<p class="note">${esc(w.note)}</p>` : ''}
           <button class="see" data-open="${i}">${cta}</button>
         </div>
         <figure class="wall-photo ${it.orient}" data-open="${i}">
@@ -230,6 +228,9 @@
     else openTheme(+t.dataset.open);
   };
   walls.addEventListener('pointerup', endDrag);
+  // the walls ignore presses that start on a button (so they aren't taken for a drag); "See all" is
+  // a button, so it opens its series on an ordinary click
+  walls.addEventListener('click', e => { const b = e.target.closest('button.see'); if (b) openTheme(+b.dataset.open); });
   walls.addEventListener('pointercancel', () => { drag = null; walls.classList.remove('dragging'); go(at); });
 
   let wheelAcc = 0, wheelLock = 0;
@@ -335,7 +336,7 @@
     go(FIRST + i, false);                          // the wall behind the page follows
     $('seriesNo').textContent = `Wall ${w.no}`;
     $('seriesTitle').textContent = w.title;
-    $('seriesNote').textContent = `${w.note || ''}${w.note ? ' · ' : ''}${list.length} photographs`;
+    $('seriesNote').textContent = `${list.length} photographs`;
     themes.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', +b.dataset.i === i));
     render();
     series.scrollTop = 0;

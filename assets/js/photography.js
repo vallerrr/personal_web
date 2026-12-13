@@ -104,6 +104,8 @@
     const left = $('#pageLeft'), right = $('#pageRight'), pagesEl = $('.pages'), tabsEl = $('#bookTabs');
     const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
     // bookmark colours: the main site's blue and yellow, with a green and a warm tone between
+    // where each chapter name sits in the contents drawing, in % of the drawing: top, height, left, width
+    const CONTENTS_HIT = [[0, 17, 46, 28], [20, 18, 46, 31], [42, 14, 46, 23], [62, 16, 46, 54], [85, 15, 45, 48]];
     const TAB_TINT = { spring: '#9cc98a', summer: '#ffc857', rain: '#5b9bd5', winter: '#a7b6c6', indoors: '#ee9f72' };
     const GLYPH = {
       sun: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="7"/><path d="M20 4v6M20 30v6M4 20h6M30 20h6M8.7 8.7l4.2 4.2M27.1 27.1l4.2 4.2M8.7 31.3l4.2-4.2M27.1 12.9l4.2-4.2"/></svg>',
@@ -222,10 +224,17 @@
         case 'endpaper':
           return `<div class="pg pg-endpaper"><p>Photographs by Valler</p></div>`;
         case 'title':
-          return `<div class="pg pg-title">
-            <h1>${esc(B.title)}</h1><p class="sub">${esc(B.subtitle)}</p>
-            <ol class="toc">${B.chapters.map((ch, ci) =>
-              `<li><button data-ci="${ci}">${esc(ch.tab)} <span>${ch.start - 1}</span></button></li>`).join('')}</ol>
+          // the first page is a drawing (the Radcliffe Camera and the chapter names, handwritten);
+          // each name has an invisible button over it that turns to that chapter
+          return `<div class="pg pg-title pg-art">
+            <figure class="contents-art">
+              <img src="assets/images/photography/brand/book-contents.png" width="1200" height="1000"
+                   alt="${esc(B.title)}: ${B.chapters.map(ch => esc(ch.tab)).join(', ')}" draggable="false">
+              <div class="toc art-toc">${B.chapters.map((ch, ci) => {
+                const [t, h, l, w] = CONTENTS_HIT[ci] || [0, 0, 0, 0];
+                return `<button data-ci="${ci}" style="top:${t}%;height:${h}%;left:${l}%;width:${w}%">${esc(ch.tab)}</button>`;
+              }).join('')}</div>
+            </figure>
           </div>`;
         case 'blank':
           return `<div class="pg pg-blank"></div>`;

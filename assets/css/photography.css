@@ -162,13 +162,6 @@ body[data-view="gallery"].g-at-intro .topbar::before {
 .intro .kicker { margin: 0 0 22px; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #8d8a84; }
 .intro h1 { margin: 0; font-weight: 300; font-size: clamp(46px, 6vw, 92px); letter-spacing: -.02em; line-height: 1; }
 .intro p.text { margin: 22px 0 0; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.65; color: #4a4844; max-width: 520px; }
-.intro .enter {
-  margin-top: 36px; padding: 6px 0; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: #262523;
-  border-bottom: 1px solid rgba(43, 42, 39, .3); transition: border-color .3s;
-}
-.intro .enter span { display: inline-block; margin-left: 10px; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
-.intro .enter:hover { border-color: #262523; }
-.intro .enter:hover span { transform: translateX(5px); }
 .wall-intro .wall-inner { z-index: 2; pointer-events: none; }
 .wall-intro .intro { pointer-events: auto; }
 
@@ -789,8 +782,6 @@ body[data-view="viewfinder"] .views a[aria-current="page"] { border-bottom-color
 .intro { color: var(--ink); }
 .intro .kicker { color: var(--sky-deep); }
 .intro p.text { color: var(--ink-soft); }
-.intro .enter { color: var(--ink); border-bottom: 2px solid var(--sun); }
-.intro .enter:hover { border-color: var(--sky); }
 .strip img { background: var(--sky-pale); box-shadow: 0 14px 24px -14px rgba(30, 50, 75, .45), 0 2px 5px rgba(30, 50, 75, .08); }
 .g-turn { color: var(--ink-soft); }
 .g-turn:hover { color: var(--sky-deep); }
@@ -1511,3 +1502,15 @@ body.g-dark .g-rooms button + button::before { color: #77746e; }
     linear-gradient(rgba(255, 250, 238, .5), rgba(255, 250, 238, .1) 35%, rgba(255, 250, 238, 0) 50%, rgba(25, 20, 14, .32));
   mix-blend-mode: soft-light;
 }
+
+/* the book's first page: the contents drawing, centred, its chapter names clickable */
+.pg-art { padding: 0 7cqw; align-items: center; justify-content: center; }
+.contents-art { position: relative; margin: 0; width: 100%; }
+.contents-art img { display: block; width: 100%; height: auto; user-select: none; }
+.art-toc { position: absolute; inset: 0; width: auto; margin: 0; padding: 0; }
+.art-toc button {
+  position: absolute; display: block; padding: 0; border-radius: 10px;
+  font-size: 0; color: transparent; background: none; transition: background .25s ease;
+}
+.art-toc button::after { display: none; }
+.art-toc button:hover, .art-toc button:focus-visible { background: rgba(91, 155, 213, .09); }
