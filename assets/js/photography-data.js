@@ -55,12 +55,12 @@ window.PHOTOGRAPHY = {
     walls: [
       // Highlights is off for now; to bring it back, put this line back in (and renumber):
       // { id: 'highlights',   no: '01', title: 'Highlights',   note: 'A few favourites', feature: 'highlights/831A9244.jpg', series: 'highlights' },
-      { id: 'couple',       no: '01', title: 'Couples',      note: 'Two people, one afternoon',
-        feature: 'couple/IMG_5535.jpg', collection: 'couple' },
+      { id: 'graduation',   no: '01', title: 'Graduation',   note: 'Oxford, by season and weather',
+        feature: 'graduation/IMG_7100.jpg', opens: 'book' },
       { id: 'a-normal-day', no: '02', title: 'An Ordinary Day', note: 'Portraits',
         feature: 'a-normal-day/IMG_2067.jpg', collection: 'a-normal-day' },
-      { id: 'graduation',   no: '03', title: 'Graduation',   note: 'Oxford, by season and weather',
-        feature: 'graduation/IMG_7100.jpg', opens: 'book' },
+      { id: 'couple',       no: '03', title: 'Couples',      note: 'Two people, one afternoon',
+        feature: 'couple/IMG_5535.jpg', collection: 'couple' },
       { id: 'on-the-way',   no: '04', title: 'On the Way',   note: 'Travel, water, night',
         feature: 'on-the-way/831A7525.jpg', collection: 'on-the-way' },
       { id: 'others',       no: '05', title: 'Others',       note: 'Lakes, rooftops, autumn',
