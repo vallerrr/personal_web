@@ -1502,3 +1502,15 @@ body.g-dark .g-rooms button + button::before { color: #77746e; }
     linear-gradient(rgba(255, 250, 238, .5), rgba(255, 250, 238, .1) 35%, rgba(255, 250, 238, 0) 50%, rgba(25, 20, 14, .32));
   mix-blend-mode: soft-light;
 }
+
+/* the book's first page: the contents drawing, centred, its chapter names clickable */
+.pg-art { padding: 0 7cqw; align-items: center; justify-content: center; }
+.contents-art { position: relative; margin: 0; width: 100%; }
+.contents-art img { display: block; width: 100%; height: auto; user-select: none; }
+.art-toc { position: absolute; inset: 0; width: auto; margin: 0; padding: 0; }
+.art-toc button {
+  position: absolute; display: block; padding: 0; border-radius: 10px;
+  font-size: 0; color: transparent; background: none; transition: background .25s ease;
+}
+.art-toc button::after { display: none; }
+.art-toc button:hover, .art-toc button:focus-visible { background: rgba(91, 155, 213, .09); }
