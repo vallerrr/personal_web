@@ -19,8 +19,9 @@ window.PHOTOGRAPHY = {
     /* two strips of photographs drift diagonally across the introduction wall.
        Placeholders for now: swap in the ones you want (folder/file, as in the gallery below). */
     strips: {
-      upper: ['highlights/831A5566.jpg', 'highlights/831A9244.jpg', 'highlights/IMG_2328.jpg',
-              'highlights/IMG_5535.jpg', 'highlights/IMG_5945.jpg'],
+      upper: ['highlights/831A4384.jpg', 'highlights/831A9244.jpg', 'highlights/IMG_0010.jpg',
+              'highlights/IMG_2328.jpg', 'highlights/831A4439.jpg', 'highlights/IMG_5535.jpg',
+              'highlights/IMG_0518.jpg', 'highlights/IMG_7100.jpg'],
       lower: ['graduation/IMG_4044.jpg', 'graduation/IMG_2581.jpg', 'graduation/IMG_4909.jpg',
               'graduation/7L6A1208.jpg', 'graduation/IMG_5901.jpg', 'graduation/IMG_2345.jpg',
               'graduation/IMG_4885.jpg', 'graduation/IMG_6212.jpg'],
@@ -34,11 +35,15 @@ window.PHOTOGRAPHY = {
 
   /* ── Your favourites: wall 01 of the gallery ── */
   highlights: [
-    { photo: 'highlights/831A5566.jpg', title: 'Under the old oak',    place: 'Oxford' },
+    // title and place show under the photograph inside the quiet room; leave them '' to show nothing
+    { photo: 'highlights/831A4384.jpg', title: '',                     place: '' },
+    { photo: 'highlights/831A4439.jpg', title: '',                     place: '' },
     { photo: 'highlights/831A9244.jpg', title: 'The cloister walk',    place: 'Oxford' },
+    { photo: 'highlights/IMG_0010.jpg', title: '',                     place: '' },
+    { photo: 'highlights/IMG_0518.jpg', title: '',                     place: '' },
     { photo: 'highlights/IMG_2328.jpg', title: 'A bench in the quad',  place: 'Oxford' },
     { photo: 'highlights/IMG_5535.jpg', title: 'Through the gate',     place: 'Radcliffe Camera, Oxford' },
-    { photo: 'highlights/IMG_5945.jpg', title: 'Bridge of Sighs',      place: 'Oxford' },
+    { photo: 'highlights/IMG_7100.jpg', title: '',                     place: '' },
   ],
 
   /* ── The gallery: after the introduction, a row of walls, one theme per wall, in this order ──
@@ -49,13 +54,13 @@ window.PHOTOGRAPHY = {
   gallery: {
     walls: [
       // Highlights is off for now; to bring it back, put this line back in (and renumber):
-      // { id: 'highlights',   no: '01', title: 'Highlights',   note: 'A few favourites', feature: 'highlights/831A5566.jpg', series: 'highlights' },
+      // { id: 'highlights',   no: '01', title: 'Highlights',   note: 'A few favourites', feature: 'highlights/831A9244.jpg', series: 'highlights' },
       { id: 'couple',       no: '01', title: 'Couples',      note: 'Two people, one afternoon',
         feature: 'couple/IMG_5535.jpg', collection: 'couple' },
-      { id: 'a-normal-day', no: '02', title: 'A Normal Day', note: 'Portraits',
+      { id: 'a-normal-day', no: '02', title: 'An Ordinary Day', note: 'Portraits',
         feature: 'a-normal-day/IMG_2067.jpg', collection: 'a-normal-day' },
       { id: 'graduation',   no: '03', title: 'Graduation',   note: 'Oxford, by season and weather',
-        feature: 'graduation/IMG_5862.jpg', opens: 'book' },
+        feature: 'graduation/IMG_7100.jpg', opens: 'book' },
       { id: 'on-the-way',   no: '04', title: 'On the Way',   note: 'Travel, water, night',
         feature: 'on-the-way/831A7525.jpg', collection: 'on-the-way' },
       { id: 'others',       no: '05', title: 'Others',       note: 'Lakes, rooftops, autumn',
@@ -93,7 +98,7 @@ window.PHOTOGRAPHY = {
         photos: ['IMG_4011', 'IMG_4013', 'IMG_4014', 'IMG_4015', 'IMG_4884', 'IMG_4885', 'IMG_4886'] },
       { id: 'winter', tab: 'Autumn · Winter', name: 'Short days', weather: 'snow',
         line: 'October to December. Low sun, long shadows.',
-        photos: ['IMG_6212', 'IMG_6262', 'IMG_6272', 'IMG_7100', 'IMG_7100 2', 'IMG_7102',
+        photos: ['IMG_6212', 'IMG_6262', 'IMG_6272', 'IMG_7100', 'IMG_7102',
                  'IMG_7104', 'IMG_7106', 'IMG_7107', '1F3E45B6-CBE0-453E-8576-6FA654527A8D'] },
       { id: 'indoors', tab: 'Window light', name: 'Any weather', weather: 'window',
         line: 'Halls, chapels and libraries, lit from the side.',

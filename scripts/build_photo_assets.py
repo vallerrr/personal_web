@@ -4,6 +4,7 @@ Usage:  python3 scripts/build_photo_assets.py
 
 For every JPG/PNG in pictures/<collection>/ it writes
   assets/images/photography/<slug>/<name>.jpg        (long edge 2400px, for viewing / zoom)
+  assets/images/photography/<slug>/mid/<name>.jpg    (long edge 1400px, for photos shown large on the page)
   assets/images/photography/<slug>/thumb/<name>.jpg  (long edge 700px, for the book / near views)
   assets/images/photography/<slug>/wall/<name>.jpg   (long edge 480px, small copies for the intro strips)
 and assets/images/photography/manifest.json with size, orientation, camera settings and
@@ -27,7 +28,7 @@ from PIL import Image, ImageFilter, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "pictures"
 OUT = ROOT / "assets" / "images" / "photography"
-FULL_EDGE, THUMB_EDGE, WALL_EDGE = 2400, 700, 480
+FULL_EDGE, MID_EDGE, THUMB_EDGE, WALL_EDGE = 2400, 1400, 700, 480
 EXTS = {".jpg", ".jpeg", ".png"}
 
 WATERMARK = SRC / "watermark.png"
@@ -166,6 +167,7 @@ def main():
             continue
         (OUT / slug / "thumb").mkdir(parents=True, exist_ok=True)
         (OUT / slug / "wall").mkdir(parents=True, exist_ok=True)
+        (OUT / slug / "mid").mkdir(parents=True, exist_ok=True)
         items = []
         for f in files:
             if f.name.startswith("."):
@@ -173,6 +175,7 @@ def main():
             name = f.stem + ".jpg"
             full_p, thumb_p = OUT / slug / name, OUT / slug / "thumb" / name
             wall_p = OUT / slug / "wall" / name
+            mid_p = OUT / slug / "mid" / name
             with Image.open(f) as src:
                 cam = camera_info(src)
                 img = ImageOps.exif_transpose(src).convert("RGB")
@@ -182,9 +185,13 @@ def main():
                     full.save(full_p, "JPEG", quality=84, optimize=True, progressive=True)
                     resized(full, THUMB_EDGE).save(thumb_p, "JPEG", quality=80, optimize=True, progressive=True)
                     resized(full, WALL_EDGE).save(wall_p, "JPEG", quality=80, optimize=True)
+                    resized(full, MID_EDGE).save(mid_p, "JPEG", quality=80, optimize=True, progressive=True)
+                elif not mid_p.exists():                                # the middle size came later: cut it from the signed copy
+                    resized(Image.open(full_p).convert("RGB"), MID_EDGE).save(mid_p, "JPEG", quality=80, optimize=True, progressive=True)
                 lab = colour_of(Image.open(wall_p).convert("RGB"))
             items.append({
                 "src": f"assets/images/photography/{slug}/{name}",
+                "mid": f"assets/images/photography/{slug}/mid/{name}",
                 "thumb": f"assets/images/photography/{slug}/thumb/{name}",
                 "wall": f"assets/images/photography/{slug}/wall/{name}",
                 "w": w, "h": h,
