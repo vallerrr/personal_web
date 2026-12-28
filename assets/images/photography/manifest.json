@@ -1294,48 +1294,6 @@
     }
    },
    {
-    "src": "assets/images/photography/graduation/7L6A1208.jpg",
-    "mid": "assets/images/photography/graduation/mid/7L6A1208.jpg",
-    "thumb": "assets/images/photography/graduation/thumb/7L6A1208.jpg",
-    "wall": "assets/images/photography/graduation/wall/7L6A1208.jpg",
-    "w": 4000,
-    "h": 6000,
-    "orient": "portrait",
-    "lab": [
-     53.3,
-     3.8,
-     10.9
-    ],
-    "cam": {
-     "f": "4.5",
-     "shutter": "1/320",
-     "iso": 200,
-     "mm": 37,
-     "body": "Canon EOS R6m2"
-    }
-   },
-   {
-    "src": "assets/images/photography/graduation/7L6A1209.jpg",
-    "mid": "assets/images/photography/graduation/mid/7L6A1209.jpg",
-    "thumb": "assets/images/photography/graduation/thumb/7L6A1209.jpg",
-    "wall": "assets/images/photography/graduation/wall/7L6A1209.jpg",
-    "w": 4000,
-    "h": 6000,
-    "orient": "portrait",
-    "lab": [
-     53.9,
-     3.7,
-     10.9
-    ],
-    "cam": {
-     "f": "4.5",
-     "shutter": "1/320",
-     "iso": 200,
-     "mm": 37,
-     "body": "Canon EOS R6m2"
-    }
-   },
-   {
     "src": "assets/images/photography/graduation/831A2512.jpg",
     "mid": "assets/images/photography/graduation/mid/831A2512.jpg",
     "thumb": "assets/images/photography/graduation/thumb/831A2512.jpg",

@@ -1,4 +1,5 @@
-/* Photography page: gallery rooms, the Oxford book, and the viewfinder.
+/* Photography page: routing, the Oxford book's scrapbook pages, and the viewfinder.
+   (The gallery is in gallery.js; the book's bindings and shelf are in oxford-book.js.)
    Data: window.PHOTO_MANIFEST (generated) + window.PHOTOGRAPHY (curation). */
 (() => {
   'use strict';
@@ -45,7 +46,6 @@
     document.querySelectorAll('.views a').forEach(a => {
       if (a.dataset.go === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    if (v === 'book') Book.ensure();
     dispatchEvent(new CustomEvent('photo:view', { detail: v }));
     if (v === 'viewfinder') VF.ensure();
   }
@@ -113,7 +113,11 @@
       snow: '<svg viewBox="0 0 40 40"><path d="M20 4v32M6.1 12l27.8 16M6.1 28l27.8-16M16 6l4 4 4-4M16 34l4-4 4 4"/></svg>',
       window: '<svg viewBox="0 0 40 40"><path d="M10 36V16a10 10 0 0 1 20 0v20z"/><path d="M20 6v30M10 22h20"/></svg>',
     };
-    let pages = [], built = false, s = 0, flipping = false, single = 0;
+    let pages = [], built = false, s = 0, flipping = false, single = 0, whole = true, onTurn = () => {};
+    B.chapters.forEach(ch => {
+      ch.slots = ch.photos.map(p => photo(`graduation/${p}.jpg`));   // aligned with ch.photos (gaps for missing files)
+      ch.items = ch.slots.filter(Boolean);
+    });
 
     /* Who is in which photograph isn't recorded, so by default photos taken close together on the
        same camera (consecutive file numbers) count as one person. A chapter can say exactly, with
@@ -136,13 +140,14 @@
       return groups;
     }
 
-    function build() {
-      pages.push({ type: 'endpaper' }, { type: 'title' });
+    // the pages of one volume: some of the chapters (`only` = their numbers), or the whole album (null)
+    function build(only) {
+      whole = only === null;
+      pages = whole ? [{ type: 'endpaper' }, { type: 'title' }] : [{ type: 'endpaper' }];
       B.chapters.forEach((ch, ci) => {
-        ch.slots = ch.photos.map(p => photo(`graduation/${p}.jpg`));   // aligned with ch.photos (gaps for missing files)
-        ch.items = ch.slots.filter(Boolean);
+        if (!whole && !only.includes(ci)) { ch.start = Infinity; return; }
         const nth = new Map(ch.slots.map((it, k) => [k, ch.items.indexOf(it)]));
-        if (pages.length % 2) pages.push({ type: 'blank' });       // chapters open on a left page
+        if (pages.length > 1 && pages.length % 2) pages.push({ type: 'blank' });   // chapters open on a left page
         ch.start = pages.length;
         pages.push({ type: 'opener', ch, ci });
         // one page per person: their photographs, the first portrait large and the rest as small
@@ -162,7 +167,8 @@
       });
       if (pages.length % 2) pages.push({ type: 'blank' });
       // bookmarks down the side: one coloured dot per chapter, its name shown on hover
-      tabsEl.innerHTML = B.chapters.map((ch, ci) =>
+      tabsEl.hidden = !whole && only.length < 2;
+      tabsEl.innerHTML = B.chapters.map((ch, ci) => ch.start === Infinity ? '' :
         `<button class="tab" role="tab" data-ci="${ci}" style="--tab:${TAB_TINT[ch.id] || '#e3dccd'}" aria-label="${esc(ch.tab)}">
           <i class="dot"></i><span class="lbl">${esc(ch.tab)}</span></button>`).join('');
       built = true;
@@ -219,10 +225,10 @@
 
     function html(p, idx, side) {
       if (!p) return '';
-      const folio = `<p class="folio">${idx - 1}</p>`;
+      const folio = idx > 1 ? `<p class="folio">${idx - 1}</p>` : '';
       switch (p.type) {
         case 'endpaper':
-          return `<div class="pg pg-endpaper"><p>Photographs by Valler</p></div>`;
+          return `<div class="pg pg-endpaper"><p class="bookplate">Photographs by<b>Valler</b></p></div>`;
         case 'title':
           // the first page is a drawing (the Radcliffe Camera and the chapter names, handwritten);
           // each name has an invisible button over it that turns to that chapter
@@ -265,6 +271,14 @@
     }
 
     const spreads = () => pages.length / 2;
+    // what is open now: the photographs on these pages, and whether this is the last of them
+    const state = () => {
+      const open = narrow() ? [pages[single]] : [pages[2 * s], pages[2 * s + 1]];
+      return {
+        items: open.flatMap(p => (p && p.items || []).map(x => x.it)),
+        last: narrow() ? single === pages.length - 1 : s === spreads() - 1,
+      };
+    };
     function chapterAt(pageIdx) {
       let c = -1;
       B.chapters.forEach((ch, ci) => { if (pageIdx >= ch.start) c = ci; });
@@ -274,6 +288,7 @@
       const c = chapterAt(pageIdx);
       tabsEl.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', +t.dataset.ci === c));
       $('#bookFolio').textContent = label;
+      onTurn(state());
     }
     function render() {
       if (narrow()) {
@@ -286,7 +301,7 @@
       }
       left.innerHTML = html(pages[2 * s], 2 * s, 'l');
       right.innerHTML = html(pages[2 * s + 1], 2 * s + 1, 'r');
-      chrome(2 * s + 1, s === 0 ? 'Oxford' : `pages ${2 * s - 1} – ${2 * s}`);
+      chrome(2 * s + 1, s === 0 ? (whole ? 'Oxford' : 'Title page') : `pages ${2 * s - 1} – ${2 * s}`);
       $('#bookPrev').disabled = s === 0; $('#bookNext').disabled = s === spreads() - 1;
     }
 
@@ -314,7 +329,7 @@
       pagesEl.appendChild(leaf);
       leaf.getBoundingClientRect();
       requestAnimationFrame(() => leaf.classList.add('turn'));
-      const done = () => { s = t; render(); leaf.remove(); flipping = false; };
+      const done = () => { if (!leaf.isConnected) return; s = t; render(); leaf.remove(); flipping = false; };
       leaf.addEventListener('transitionend', e => { if (e.target === leaf) done(); }, { once: false });
       setTimeout(() => { if (leaf.isConnected) done(); }, 1400);   // safety net
     }
@@ -338,20 +353,9 @@
       if (e.target.closest('#pageRight')) step(1);
       else if (e.target.closest('#pageLeft')) step(-1);
     });
-    // the book leans a little toward the mouse, as if picked up off the desk
-    const bookEl = $('#bookEl');
-    if (!reduced) {
-      $('#book').addEventListener('pointermove', e => {
-        if (narrow() || e.pointerType === 'touch') return;
-        const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-        bookEl.style.setProperty('--ry', `${(x * 5).toFixed(2)}deg`);
-        bookEl.style.setProperty('--rx', `${(-y * 4).toFixed(2)}deg`);
-      });
-      $('#book').addEventListener('pointerleave', () => { bookEl.style.setProperty('--ry', '0deg'); bookEl.style.setProperty('--rx', '0deg'); });
-    }
     $('#bookPrev').onclick = () => step(-1);
     $('#bookNext').onclick = () => step(1);
-    swipe($('#book'), step);
+    swipe($('#bookEl'), step);
     let wasNarrow = narrow();
     addEventListener('resize', () => {
       if (!built || narrow() === wasNarrow) return;
@@ -361,11 +365,14 @@
     });
 
     return {
-      ensure() { if (!built) { build(); render(); } },
-      key(e) {
-        if (e.key === 'ArrowRight') step(1);
-        if (e.key === 'ArrowLeft') step(-1);
+      chapters: B.chapters, data: B, step,
+      load(only) { build(only); s = 0; single = 1; flipping = false; pagesEl.querySelectorAll('.leaf').forEach(l => l.remove()); render(); },
+      pages: () => pages.filter(p => p.type === 'photo').length,
+      goTo(it) {
+        const i = pages.findIndex(p => p.items && p.items.some(x => x.it === it));
+        if (i >= 0) flipTo(narrow() ? i : Math.floor(i / 2));
       },
+      set onTurn(fn) { onTurn = fn; },
     };
   })();
 
@@ -564,7 +571,7 @@
       if (e.key === 'ArrowLeft') Closer.step(-1);
       return;
     }
-    ({ gallery: window.PhotoGallery, book: Book, viewfinder: VF })[view]?.key?.(e);
+    ({ gallery: window.PhotoGallery, book: window.OxfordBook, viewfinder: VF })[view]?.key?.(e);
   });
 
   /* ═════════════════════════ 4. CONTACT ═════════════════════════
@@ -596,6 +603,6 @@
     });
   })();
 
-  window.PhotoKit = { Closer, photo, collection, get view() { return view; } };
+  window.PhotoKit = { Closer, Book, photo, collection, get view() { return view; } };
   route();
 })();

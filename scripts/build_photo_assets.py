@@ -30,6 +30,7 @@ SRC = ROOT / "pictures"
 OUT = ROOT / "assets" / "images" / "photography"
 FULL_EDGE, MID_EDGE, THUMB_EDGE, WALL_EDGE = 2400, 1400, 700, 480
 EXTS = {".jpg", ".jpeg", ".png"}
+REMOVED = {"graduation/7L6A1208", "graduation/7L6A1209"}            # taken off the website: never built again
 
 WATERMARK = SRC / "watermark.png"
 WM_WIDTH = {"portrait": 0.34, "square": 0.30, "landscape": 0.24}   # share of the photo's width
@@ -170,7 +171,7 @@ def main():
         (OUT / slug / "mid").mkdir(parents=True, exist_ok=True)
         items = []
         for f in files:
-            if f.name.startswith("."):
+            if f.name.startswith(".") or f"{slug}/{f.stem}" in REMOVED:
                 continue
             name = f.stem + ".jpg"
             full_p, thumb_p = OUT / slug / name, OUT / slug / "thumb" / name

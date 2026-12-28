@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Caveat:wght@500;700&family=Inter:wght@300;400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <!-- ?v= is a version stamp: change it whenever the page's files change, so browsers fetch the new copies -->
-  <link rel="stylesheet" href="assets/css/photography.css?v=20261213">
+  <link rel="stylesheet" href="assets/css/photography.css?v=20261228i">
 </head>
 <body data-view="gallery">
 
@@ -40,7 +40,7 @@
 
       <!-- a whole series, opened from its wall -->
       <div class="series" id="series" aria-hidden="true">
-        <button class="series-back" id="seriesBack">← Back to the wall</button>
+        <button class="series-back" id="seriesBack" aria-label="Back to the wall">←<span>Back to the wall</span></button>
         <header class="series-head">
           <p class="series-no" id="seriesNo"></p>
           <h2 id="seriesTitle"></h2>
@@ -56,24 +56,57 @@
 
     </section>
 
-    <!-- ─────────── 2. THE OXFORD BOOK ─────────── -->
+    <!-- ─────────── 2. THE OXFORD BOOK — a set of bound volumes in 3D (assets/js/oxford-book.js);
+         inside each one, the scrapbook pages (assets/js/photography.js) ─────────── -->
     <section class="view view-book" id="book" aria-label="Oxford book">
-      <div class="desk">
-        <div class="book" id="bookEl">
-          <div class="tabs" id="bookTabs" role="tablist" aria-label="Chapters"></div>
-          <div class="cover-board"></div>
-          <div class="pages">
-            <div class="page page-left"  id="pageLeft"></div>
-            <div class="page page-right" id="pageRight"></div>
-            <div class="gutter"></div>
+      <div class="ox-room" id="oxRoom" aria-hidden="true"><div class="wall-floor"></div></div>
+      <canvas class="ox-canvas" id="oxCanvas" aria-hidden="true"></canvas>
+
+      <!-- a volume taken off the shelf: scroll from the binding, to its pages, to its plates -->
+      <div class="ox-scroll" id="oxScroll">
+        <div class="ox-hero" id="oxHero"></div>
+        <div class="ox-reading" id="oxReading">
+          <div class="book" id="bookEl">
+            <div class="tabs" id="bookTabs" role="tablist" aria-label="Chapters"></div>
+            <div class="pages">
+              <div class="page page-left"  id="pageLeft"></div>
+              <div class="page page-right" id="pageRight"></div>
+              <div class="gutter"></div>
+            </div>
+          </div>
+          <div class="ox-swatches" id="oxSwatches" role="group" aria-label="Go to a photograph"></div>
+          <div class="book-ui">
+            <button id="bookPrev" aria-label="Previous page">←</button>
+            <button id="bookPlay" class="ox-play" aria-label="Turn the pages by themselves"><svg viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z"/></svg></button>
+            <span id="bookFolio"></span>
+            <button id="bookNext" aria-label="Next page">→</button>
           </div>
         </div>
-        <div class="book-ui">
-          <button id="bookPrev" aria-label="Previous page">←</button>
-          <span id="bookFolio"></span>
-          <button id="bookNext" aria-label="Next page">→</button>
+        <div class="ox-plates">
+          <div class="ox-head"><h3 id="oxBig"></h3><div class="ox-slot" id="oxSlot" aria-hidden="true"></div></div>
+          <div class="ox-sheet" id="oxSheet"></div>
+          <nav class="ox-set" id="oxSet" aria-label="The other volumes"></nav>
         </div>
       </div>
+
+      <div class="ox-label" id="oxLabel">
+        <p class="no" id="oxNo"></p>
+        <h2 id="oxTitle"></h2>
+        <p class="line" id="oxLine"></p>
+        <button class="see" id="oxOpen"></button>
+      </div>
+      <div class="ox-views" id="oxViews" role="group" aria-label="Arrangement">
+        <button data-l="0" aria-pressed="true">Wave</button>
+        <button data-l="1" aria-pressed="false">Shelf</button>
+      </div>
+      <div class="ox-ruler" id="oxRuler" aria-hidden="true"></div>
+      <div class="ox-arrows">
+        <button class="g-turn g-turn-l" id="oxPrev" aria-label="Previous volume"><i></i></button>
+        <button class="g-turn g-turn-r" id="oxNext" aria-label="Next volume"><i></i></button>
+      </div>
+      <nav class="g-rooms ox-rooms" id="oxRooms" aria-label="Volumes"></nav>
+      <div class="ox-tag" id="oxTag"><span id="oxTag1"></span><button id="oxTag2" tabindex="-1"></button></div>
+      <button class="ox-back" id="oxBack" aria-label="Back to the shelf">←<span>Back to the shelf</span></button>
     </section>
 
     <!-- ─────────── 3. VIEWFINDER ─────────── -->
@@ -149,10 +182,11 @@
     <button class="closer-vf" id="closerVf">Look through the viewfinder</button>
   </div>
 
-  <script src="assets/images/photography/manifest.js?v=20261213"></script>
-  <script src="assets/js/photography-data.js?v=20261213"></script>
-  <script src="assets/js/photography.js?v=20261213"></script>
-  <script src="assets/js/gallery.js?v=20261213"></script>
+  <script src="assets/images/photography/manifest.js?v=20261228i"></script>
+  <script src="assets/js/photography-data.js?v=20261228i"></script>
+  <script src="assets/js/photography.js?v=20261228i"></script>
+  <script src="assets/js/gallery.js?v=20261228i"></script>
+  <script src="assets/js/oxford-book.js?v=20261228i"></script>
   <script data-goatcounter="https://jiani.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
