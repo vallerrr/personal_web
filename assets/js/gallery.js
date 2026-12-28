@@ -356,6 +356,8 @@
       [w.title, String(k + 1).padStart(2, '0'), list[k].cap].filter(Boolean).join(' · '));
   });
   $('seriesBack').addEventListener('click', closeSeries);
+  // once the photographs reach it, the button is only its arrow
+  series.addEventListener('scroll', () => series.classList.toggle('scrolled', series.scrollTop > 40), { passive: true });
   series.querySelector('.series-mode').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
